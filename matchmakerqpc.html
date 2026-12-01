@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QPC Pickleball Match Maker</title>
+<link rel="stylesheet" href="qpc.css">
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+ <div class="logo">
+  🏓 QPC MATCH MAKER
+  <small>QUIAPO PICKLEBALL CREW</small>
+ </div>
+
+ <button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+ <button class="nav" data-page="players">👥 Players</button>
+ <button class="nav" data-page="maker">🎾 Match Maker</button>
+ <button class="nav" data-page="current">🏆 Current Matches</button>
+ <button class="nav" data-page="fixed">🤝 Fixed Pairing</button>
+ <button class="nav" data-page="history">📋 Match History</button>
+ <button class="nav" data-page="settings">⚙️ Settings</button>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <div class="row">
+   <button class="btn" id="menuBtn">☰</button>
+   <div>
+    <strong>QPC PICKLEBALL MATCH MAKER</strong>
+    <div class="small">Fair Play • Equal Matches • One Team</div>
+   </div>
+  </div>
+  <span class="badge" id="roundLabel">ROUND 0</span>
+ </div>
+
+ <section class="page active" id="dashboard">
+  <div class="stats">
+   <div class="stat"><span>Total Players</span><strong id="totalPlayers">0</strong></div>
+   <div class="stat"><span>Total Rounds</span><strong id="totalRounds">0</strong></div>
+   <div class="stat"><span>Total Matches</span><strong id="totalMatches">0</strong></div>
+   <div class="stat"><span>Fixed Teams</span><strong id="totalFixed">0</strong></div>
+  </div>
+
+  <div class="card">
+   <h2>🏓 Welcome to QPC Match Maker</h2>
+   <p>Fair Play • Equal Matches • One Team</p>
+   <button class="btn" onclick="showPage('maker')">Generate Matches</button>
+  </div>
+
+  <div class="card">
+   <h2>Current Round</h2>
+   <div id="dashboardCurrent"></div>
+  </div>
+ </section>
+
+ <section class="page" id="players">
+  <div class="card">
+   <h2>👥 Player Management</h2>
+   <form id="addPlayerForm">
+    <input id="playerName" placeholder="Enter player name" required>
+    <button class="btn" type="submit">+ Add Player</button>
+   </form>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Player</th><th>Games</th><th>Action</th></tr></thead>
+     <tbody id="playerTable"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="maker">
+  <div class="card">
+   <h2>🎾 Generate Matches</h2>
+   <label>Pairing Mode</label>
+   <select id="pairingMode">
+    <option value="random">Random Pairing</option>
+    <option value="fixed">Fixed Pairing</option>
+   </select>
+
+   <label>Number of Courts</label>
+   <select id="courtCount">
+    <option value="1">1 Court</option>
+    <option value="2" selected>2 Courts</option>
+    <option value="3">3 Courts</option>
+    <option value="4">4 Courts</option>
+    <option value="5">5 Courts</option>
+    <option value="6">6 Courts</option>
+    <option value="7">7 Courts</option>
+    <option value="8">8 Courts</option>
+    <option value="9">9 Courts</option>
+    <option value="10">10 Courts</option>
+    <option value="20">20 Courts</option>
+   </select>
+
+   <button class="btn" id="generateBtn">GENERATE NEXT ROUND</button>
+  </div>
+ </section>
+
+ <section class="page" id="current">
+  <div class="card">
+   <h2>🏆 Current Matches</h2>
+   <div id="currentMatches"></div>
+
+   <hr>
+
+   <h2>⏭️ Next Round Preview</h2>
+   <div id="nextMatches"></div>
+
+   <div class="row">
+    <button class="btn gray" id="previousBtn">← PREVIOUS ROUND</button>
+    <button class="btn" id="nextBtn">NEXT ROUND →</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="fixed">
+  <div class="card">
+   <h2>🤝 Fixed Pairing Setup</h2>
+   <label>Player 1</label>
+   <select id="fixedP1"></select>
+
+   <label>Player 2</label>
+   <select id="fixedP2"></select>
+
+   <button class="btn" id="addFixedBtn">+ SAVE FIXED PAIR</button>
+  </div>
+
+  <div class="card">
+   <h2>Registered Fixed Teams</h2>
+   <div id="fixedList"></div>
+  </div>
+ </section>
+
+ <section class="page" id="history">
+  <div class="card">
+   <h2>📋 Match History</h2>
+   <div id="historyList"></div>
+  </div>
+ </section>
+
+ <section class="page" id="settings">
+  <div class="card">
+   <h2>⚙️ Settings</h2>
+   <button class="btn red" id="resetBtn">RESET MATCH HISTORY</button>
+   <hr>
+   <button class="btn blue" id="backupBtn">DOWNLOAD BACKUP</button>
+  </div>
+ </section>
+
+</main>
+
+<script src="qpc.js"></script>
+</body>
+</html>
